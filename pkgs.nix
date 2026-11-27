@@ -15,6 +15,9 @@
     withUWSM = true;
   };
 
+programs.noctalia = {
+  enable = true;
+};
   xdg.portal = {
     enable = true;
     extraPortals = with pkgs; [
@@ -22,6 +25,11 @@
      xdg-desktop-portal-gtk
     ];
    config.common.default = "hyprland";
+  };
+  networking.firewall = {
+    enable = true;
+    allowedTCPPorts = [ 80 ];
+    allowedUDPPortRanges = [];
   };
   # SDDM
   services.flatpak.enable = true;
@@ -65,9 +73,12 @@
     unrar-wrapper
     wine
     steam
+    nautilus
     yarn
     rustc
     cargo
+    rclone
+    opencode
     zig
     tree-sitter
     pkg-config
@@ -82,7 +93,6 @@
     hyprpaper
     kdePackages.gwenview
     pfetch
-    rofi
     gnome-disk-utility
     scrcpy
     qbittorrent

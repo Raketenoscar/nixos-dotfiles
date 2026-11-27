@@ -76,16 +76,16 @@
                         pkgs = "nvim /home/oscar/nixos/pkgs.nix";
                         home-config = "nvim /home/oscar/nixos/home.nix";
                         nrs = "sudo nixos-rebuild switch --flake /home/oscar/nixos";
-			                  update = "nix flake update --flake /home/oscar/nixos; sudo nixos-rebuild switch --flake /home/oscar/nixos";
+			                  update = "nix flake update --flake /home/oscar/nixos && sudo nixos-rebuild switch --flake /home/oscar/nixos && flatpak update -y";
                         user-config = "nvim /home/oscar/nixos/user.nix";
                         conf = "cd /home/oscar/nixos/config/";
                         dot = "cd /home/oscar/nixos";
                         hypr = "nvim /home/oscar/nixos/config/hypr/hyprland.lua";
-                        freespace = "sudo nix-collect-garbage -d; sudo nixos-rebuild switch --flake /home/oscar/nixos";
+                        freespace = "sudo nix-collect-garbage -d && sudo nixos-rebuild switch --flake /home/oscar/nixos";
                         rocketserver = "ssh oscar@192.168.88.32";
-                        nixos-commit = ''cp -rf /home/oscar/nixos/* /home/oscar/nixos-dotfiles; 
-                        git -C /home/oscar/nixos-dotfiles add -A; 
-                        git -C /home/oscar/nixos-dotfiles commit -m "Update"; 
+                        nixos-commit = ''cp -rf /home/oscar/nixos/* /home/oscar/nixos-dotfiles &&
+                        git -C /home/oscar/nixos-dotfiles add -A &&
+                        git -C /home/oscar/nixos-dotfiles commit -m "Update" && 
                         git -C /home/oscar/nixos-dotfiles push origin main'';
     };
     oh-my-zsh = {
@@ -104,6 +104,8 @@
         source /home/oscar/nixos/config/p10k/.p10k.zsh
         eval "$(zoxide init --cmd cd zsh)"
         source /etc/set-environment SDL_VIDEODRIVER=x11
+        unsetopt beep
+        unsetopt list_beep
       '';
 };
 
@@ -137,7 +139,8 @@
     source = config.lib.file.mkOutOfStoreSymlink "/home/oscar/nixos/config/foot";
     recursive = true;
   };
-
+# lf
+  xdg.configFile."lf".source = ./config/lf; 
 # Wallpapers
   home.file."walls".source = ./walls;
 

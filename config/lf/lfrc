@@ -1,0 +1,26 @@
+set ignorecase true
+set drawbox
+set icons true
+set info size
+set shell zsh
+
+cmd mkdir ${{
+    printf "Directory Name: "
+    read ans
+    mkdir $ans
+}}
+
+cmd mkfile ${{
+    printf "File Name: "
+    read ans
+    touch $ans
+}}
+
+map m
+map d
+map . set hidden
+map x cut
+map dd delete
+
+map md mkdir
+map mf mkfile

@@ -6,16 +6,15 @@ hl.monitor({
 })
 
 local terminal = "foot"
-local fileManager = "foot -e lf"
-local menu = "rofi -show drun"
+local fileManager = "nautilus"
+local menu = "noctalia msg panel-toggle launcher"
 local browser = "librewolf"
 
 hl.env("LD_LIBRARY_PATH", "/run/opengl-driver/lib")
 
 hl.on("hyprland.start", function()
 	hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 26")
-	hl.exec_cmd("hyprpaper")
-	hl.exec_cmd("quickshell")
+	hl.exec_cmd("noctalia")
 end)
 
 hl.config({
@@ -153,8 +152,8 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + W", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("codium"))
-hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("wlogout -b2"))
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("noctalia msg session lock"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
@@ -162,7 +161,7 @@ hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
-
+hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("foot -e bash /home/oscar/Documents/scripts/ytsearch.sh"))
 for i = 1, 10 do
 	local key = i % 10 -- 10 maps to key 0
 	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
